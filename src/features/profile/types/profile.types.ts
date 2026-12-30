@@ -20,6 +20,9 @@ export interface TimelineEntry {
   title: string;
   organization: string;
   period: string;
+  image?: string;
+  location?: string;
+  description?: string;
 }
 
 export interface Timeline {

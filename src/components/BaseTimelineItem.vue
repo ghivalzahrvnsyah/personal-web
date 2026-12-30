@@ -1,17 +1,63 @@
 <script setup lang="ts">
+import { ref, watch } from "vue";
+
 interface Props {
   title: string;
   organization: string;
   period: string;
+  image?: string;
+  location?: string;
+  description?: string;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
+const imageFailed = ref(false);
+
+watch(() => props.image, () => {
+  imageFailed.value = false;
+});
+
+const initials = props.organization
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join("")
+  .toUpperCase();
 </script>
 
 <template>
-  <li class="relative pb-6 pl-8 font-body text-base text-space-indigo last:pb-0 before:absolute before:left-0 before:top-1 before:z-10 before:size-4 before:rounded-full before:border-2 before:border-space-indigo before:bg-bone after:absolute after:left-[0.4375rem] after:top-3 after:-bottom-3 after:w-0.5 after:bg-space-indigo last:after:hidden">
-    <p class="font-semibold">{{ title }}</p>
-    <p class="text-secondary-text">{{ organization }}</p>
-    <p class="text-sm text-secondary-text">{{ period }}</p>
+  <li class="relative pb-7 pl-10 last:pb-0 before:absolute before:bottom-0 before:left-[0.6875rem] before:top-5 before:w-0.5 before:bg-air-force-blue/55 last:before:hidden">
+    <span class="absolute left-0 top-1.5 z-10 flex size-6 items-center justify-center rounded-full border-2 border-space-indigo bg-bone" aria-hidden="true">
+      <span class="size-2 rounded-full bg-air-force-blue" />
+    </span>
+
+    <article class="grid gap-4 rounded-card border-retro bg-parchment p-5 shadow-retro sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 sm:p-6">
+      <div class="flex size-14 items-center justify-center overflow-hidden rounded-control border-2 border-space-indigo bg-bone font-display text-sm font-bold text-space-indigo">
+        <img
+          v-if="image && !imageFailed"
+          :src="image"
+          :alt="`Logo ${organization}`"
+          class="h-full w-full object-contain p-1"
+          loading="lazy"
+          @error="imageFailed = true"
+        />
+        <span v-else aria-hidden="true">{{ initials }}</span>
+      </div>
+
+      <div class="grid min-w-0 gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h4 class="min-w-0 flex-1 break-words font-display text-lg font-bold leading-snug text-space-indigo sm:text-xl">
+            {{ title }}
+          </h4>
+          <span class="rounded-pill border-2 border-air-force-blue px-3 py-1 font-body text-xs font-semibold text-secondary-text">
+            {{ period }}
+          </span>
+        </div>
+        <p class="font-body text-base font-medium text-secondary-text">{{ organization }}</p>
+        <p v-if="location" class="font-body text-sm text-secondary-text">{{ location }}</p>
+        <p v-if="description" class="pt-1 font-body text-sm leading-relaxed text-secondary-text sm:text-base">{{ description }}</p>
+      </div>
+    </article>
   </li>
 </template>
