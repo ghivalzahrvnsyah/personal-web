@@ -32,13 +32,16 @@ const initials = props.organization
       <span class="size-2 rounded-full bg-air-force-blue" />
     </span>
 
-    <article class="grid gap-4 rounded-card border-retro bg-parchment p-5 shadow-retro sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 sm:p-6">
-      <div class="flex size-14 items-center justify-center overflow-hidden rounded-control border-2 border-space-indigo bg-bone font-display text-sm font-bold text-space-indigo">
+    <article class="grid gap-4 rounded-card border-retro bg-parchment p-5 shadow-retro sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-5 sm:p-6">
+      <div
+        class="flex size-16 items-center justify-center overflow-hidden rounded-control border-2 border-space-indigo bg-bone font-display text-sm font-bold text-space-indigo"
+        :class="image && !imageFailed ? 'timeline-logo-surface' : ''"
+      >
         <img
           v-if="image && !imageFailed"
           :src="image"
           :alt="`Logo ${organization}`"
-          class="h-full w-full object-contain p-1"
+          class="h-full w-full object-contain"
           loading="lazy"
           @error="imageFailed = true"
         />
@@ -61,3 +64,13 @@ const initials = props.organization
     </article>
   </li>
 </template>
+
+<style>
+.timeline-logo-surface {
+  background-color: #1e2749;
+}
+
+html[data-theme="retro-midnight"] .timeline-logo-surface {
+  background-color: #fff;
+}
+</style>
