@@ -29,7 +29,7 @@ export function getActiveSkills(refresh = false): Promise<SkillRecord[]> {
     })
     .catch((error: unknown) => {
       console.error("Error fetching skills:", error instanceof Error ? error.message : error);
-      return [];
+      throw error;
     })
     .finally(() => {
       activeSkillsRequest = null;

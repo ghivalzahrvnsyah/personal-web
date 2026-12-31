@@ -5,13 +5,16 @@ import type { Project } from "@/features/projects/types/project.types";
 export function useProjects() {
   const projects = ref<Project[]>([]);
   const isLoading = ref(true);
+  const hasError = ref(false);
 
   async function refreshProjects() {
     isLoading.value = true;
+    hasError.value = false;
     try {
       projects.value = await getProjects();
     } catch (error) {
       console.error("Error loading projects:", error);
+      hasError.value = true;
     } finally {
       isLoading.value = false;
     }
@@ -19,5 +22,5 @@ export function useProjects() {
 
   onMounted(() => void refreshProjects());
 
-  return { projects, isLoading, refreshProjects };
+  return { projects, isLoading, hasError, refreshProjects };
 }

@@ -53,3 +53,7 @@ supabase/.temp/
 
 # Local agent skills
 .agents/skills/
+.codex/skills/
+anti-slop
+.md
+.py

@@ -7,7 +7,7 @@ export async function getProjects(): Promise<Project[]> {
     supabase
       .from("projects")
       .select("project_id, title, descriptions, problem, goal, solution, outcome, image_url, tech_tags, github_url, demo_url, alt_text"),
-    getActiveSkills(),
+    getActiveSkills().catch(() => []),
     supabase
       .from("project_mockups")
       .select("project_id, image_url, alt_text, sort_order")
@@ -16,7 +16,7 @@ export async function getProjects(): Promise<Project[]> {
 
   if (error) {
     console.error("Error fetching projects:", error.message);
-    return [];
+    throw error;
   }
 
   if (mockupsError) {

@@ -11,7 +11,7 @@ const ProjectDetailModal = defineAsyncComponent(
   () => import("@/features/projects/components/ProjectDetailModal.vue"),
 );
 
-const { projects, isLoading } = useProjects();
+const { projects, isLoading, hasError, refreshProjects } = useProjects();
 const { selectedProject, isModalOpen, openModal, closeModal } = useProjectModal();
 const visibleCount = ref(2);
 const visibleProjects = computed(() => projects.value.slice(0, visibleCount.value));
@@ -24,13 +24,13 @@ function toggleProjects() {
  
 <template>
   <SectionWrapper id="projects" background="bone" label="Projects">
-    <div class="relative grid gap-8">
-      <h2 class="font-display text-h2 font-bold text-space-indigo" data-scroll-reveal>
+    <div class="relative grid gap-8" data-scroll-reveal>
+      <h2 class="font-display text-h2 font-bold text-space-indigo">
         <span aria-hidden="true">“</span>My projects
       </h2>
 
       <div id="project-list" class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div v-if="isLoading" role="status" aria-label="Memuat proyek" class="grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-2" data-scroll-reveal>
+        <div v-if="isLoading" role="status" aria-label="Memuat proyek" class="grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-2">
           <div v-for="card in 2" :key="card" class="overflow-hidden rounded-card border-retro bg-parchment shadow-retro">
             <BaseSkeleton class="aspect-video rounded-none" />
             <div class="grid gap-4 p-6">
@@ -41,18 +41,21 @@ function toggleProjects() {
             </div>
           </div>
         </div>
-        <p v-else-if="projects.length === 0" class="font-body text-secondary-text" data-scroll-reveal>Belum ada proyek untuk ditampilkan.</p>
+        <div v-else-if="hasError" role="alert" class="grid justify-items-start gap-4">
+          <p class="font-body text-secondary-text">Proyek belum dapat dimuat. Coba lagi sebentar lagi.</p>
+          <BaseButton variant="secondary" @click="refreshProjects">Coba muat ulang proyek</BaseButton>
+        </div>
+        <p v-else-if="projects.length === 0" class="font-body text-secondary-text">Belum ada proyek untuk ditampilkan.</p>
         <ProjectCard
           v-else
           v-for="project in visibleProjects"
           :key="project.id"
           :project="project"
-          data-scroll-reveal
           @select="openModal"
         />
       </div>
   
-      <div v-if="projects.length > 2" class="flex justify-center" data-scroll-reveal>
+      <div v-if="projects.length > 2" class="flex justify-center">
         <BaseButton
           variant="secondary"
           :aria-expanded="isExpanded"

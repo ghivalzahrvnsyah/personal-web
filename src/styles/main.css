@@ -215,9 +215,8 @@ body.mobile-bottom-nav-visible #app {
 
 main[data-scroll-ready="true"] [data-scroll-reveal] {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+  transform: translateY(8px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -255,6 +254,16 @@ main[data-scroll-ready="true"] [data-scroll-reveal][data-visible="true"] {
 }
 
 @layer base {
+  a[href],
+  button:enabled {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--spacing-nav);

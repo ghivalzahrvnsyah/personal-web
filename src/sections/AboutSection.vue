@@ -17,8 +17,8 @@ function handleAboutPhotoError(event: Event) {
 <template>
   <SectionWrapper id="about" background="bone" label="About" wide>
     <div class="grid gap-16 py-8 sm:gap-20 sm:py-12 lg:gap-24 lg:py-16">
-      <div class="grid items-center gap-10 lg:grid-cols-[minmax(16rem,0.75fr)_minmax(0,1.25fr)] lg:gap-16 xl:gap-24">
-        <div class="relative mx-auto aspect-square w-full max-w-[17rem] shrink-0 sm:max-w-[19rem] lg:mx-0 lg:max-w-about-art" data-scroll-reveal>
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(16rem,0.75fr)_minmax(0,1.25fr)] lg:gap-16 xl:gap-24" data-scroll-reveal>
+        <div class="relative mx-auto aspect-square w-full max-w-[17rem] shrink-0 sm:max-w-[19rem] lg:mx-0 lg:max-w-about-art">
           <div class="absolute right-0 top-0 flex h-[14rem] w-[12rem] items-center justify-center overflow-hidden rounded-card border-retro bg-parchment font-body text-sm text-secondary-text shadow-retro-lg sm:h-[16rem] sm:w-[14rem] lg:h-about-photo-height lg:w-about-photo-width">
             <BaseSkeleton v-if="isLoading" role="status" aria-label="Memuat foto formal" class="h-full w-full rounded-card" />
             <img
@@ -34,19 +34,19 @@ function handleAboutPhotoError(event: Event) {
         </div>
 
         <div class="grid min-w-0 gap-6 lg:gap-7">
-          <h2 class="font-display text-center text-[clamp(2.75rem,6vw,5rem)] font-bold leading-none text-space-indigo lg:text-left" data-scroll-reveal>
+          <h2 class="font-display text-center text-[clamp(2.75rem,6vw,5rem)] font-bold leading-none text-space-indigo lg:text-left">
             HELLO<span class="text-air-force-blue">.</span>
           </h2>
-          <p class="max-w-prose font-body text-base leading-relaxed text-secondary-text sm:text-lg lg:text-xl" data-scroll-reveal>
+          <p class="max-w-prose font-body text-base leading-relaxed text-secondary-text sm:text-lg lg:text-xl">
             {{ profile.aboutParagraphs[0] ?? "" }}
           </p>
-          <p class="max-w-prose font-body text-base leading-relaxed text-secondary-text sm:text-lg lg:text-xl" data-scroll-reveal>
+          <p class="max-w-prose font-body text-base leading-relaxed text-secondary-text sm:text-lg lg:text-xl">
             {{ profile.aboutParagraphs[1] ?? "" }}
           </p>
         </div>
       </div>
 
-      <div class="grid gap-12 xl:grid-cols-2 xl:gap-16">
+      <div class="grid gap-12 xl:grid-cols-2 xl:gap-16" data-scroll-reveal>
         <section class="grid content-start gap-7" aria-labelledby="education-heading">
           <div class="grid gap-2">
             <h3 id="education-heading" class="font-display text-3xl font-bold text-space-indigo sm:text-4xl">Pendidikan</h3>

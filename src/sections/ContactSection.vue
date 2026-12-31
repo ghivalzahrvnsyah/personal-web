@@ -9,20 +9,20 @@ const { form, errors, formError, isSubmitting, isSuccess, remainingCharacters, s
  
 <template>
   <SectionWrapper id="contact" background="parchment" wide>
-    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-12">
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-12" data-scroll-reveal>
       <header class="grid gap-4">
-        <p class="font-body text-base font-bold uppercase tracking-eyebrow text-space-indigo" data-scroll-reveal>Contact</p>
-        <h2 class="font-display text-h2 font-bold text-space-indigo" data-scroll-reveal>
+        <p class="font-body text-base font-bold uppercase tracking-eyebrow text-space-indigo">Contact</p>
+        <h2 class="font-display text-h2 font-bold text-space-indigo">
           <span aria-hidden="true">“</span>Mari bekerja sama<span class="text-air-force-blue">.</span>
         </h2>
-        <p class="font-body text-body-lg leading-relaxed text-secondary-text" data-scroll-reveal>
+        <p class="font-body text-body-lg leading-relaxed text-secondary-text">
           Jika Anda tertarik untuk bekerja sama, memiliki pertanyaan, atau ingin menghubungi saya, silakan isi formulir di bawah ini. Saya akan berusaha merespons secepat mungkin.
         </p>
       </header>
         
 
       <div class="border-t-2 border-space-indigo pt-8 lg:border-l-2 lg:border-t-0 lg:pt-0 lg:pl-12">
-        <ContactSuccessPanel v-if="isSuccess" data-scroll-reveal />
+        <ContactSuccessPanel v-if="isSuccess" />
         <ContactForm
           v-else
           v-model:name="form.name"
@@ -32,7 +32,6 @@ const { form, errors, formError, isSubmitting, isSuccess, remainingCharacters, s
           :form-error="formError"
           :is-submitting="isSubmitting"
           :remaining-characters="remainingCharacters"
-          data-scroll-reveal
           @submit="submitForm"
         />
       </div>

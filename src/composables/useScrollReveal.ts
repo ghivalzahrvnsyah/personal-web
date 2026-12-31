@@ -5,7 +5,6 @@ export function useScrollReveal(container: Ref<HTMLElement | null>) {
   let mutationObserver: MutationObserver | undefined;
   let targets: HTMLElement[] = [];
   const observedTargets = new Set<HTMLElement>();
-  const revealIndex = new Map<HTMLElement, number>();
 
   onMounted(() => {
     const root = container.value;
@@ -33,11 +32,6 @@ export function useScrollReveal(container: Ref<HTMLElement | null>) {
         observedTargets.add(target);
         targets.push(target);
 
-      const group = target.closest<HTMLElement>("[data-scroll-reveal-group]");
-      if (!group) continue;
-      const index = revealIndex.get(group) ?? 0;
-      target.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 110}ms`);
-      revealIndex.set(group, index + 1);
       target.dataset.visible = "false";
       observer.observe(target);
       }
@@ -55,7 +49,6 @@ export function useScrollReveal(container: Ref<HTMLElement | null>) {
     if (container.value) delete container.value.dataset.scrollReady;
     for (const target of targets) {
       delete target.dataset.visible;
-      target.style.removeProperty("--reveal-delay");
     }
   });
 }
