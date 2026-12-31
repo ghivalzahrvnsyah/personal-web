@@ -49,7 +49,6 @@ function handleAboutPhotoError(event: Event) {
       <div class="grid gap-12 xl:grid-cols-2 xl:gap-16">
         <section class="grid content-start gap-7" aria-labelledby="education-heading">
           <div class="grid gap-2">
-            <p class="font-body text-xs font-bold uppercase tracking-eyebrow text-secondary-text">Riwayat akademik</p>
             <h3 id="education-heading" class="font-display text-3xl font-bold text-space-indigo sm:text-4xl">Pendidikan</h3>
           </div>
 
@@ -71,8 +70,7 @@ function handleAboutPhotoError(event: Event) {
 
         <section class="grid content-start gap-7" aria-labelledby="experience-heading">
           <div class="grid gap-2">
-            <p class="font-body text-xs font-bold uppercase tracking-eyebrow text-secondary-text">Riwayat profesional</p>
-            <h3 id="experience-heading" class="font-display text-3xl font-bold text-space-indigo sm:text-4xl">Pengalaman</h3>
+            <h3 id="experience-heading" class="font-display text-3xl font-bold text-space-indigo sm:text-4xl">Pengalaman Kerja</h3>
           </div>
 
           <ul v-if="timeline.experience.length" class="grid list-none gap-0 p-0">
