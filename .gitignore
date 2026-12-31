@@ -50,3 +50,6 @@ Thumbs.db
 
 # Local Supabase CLI metadata
 supabase/.temp/
+
+# Local agent skills
+.agents/skills/
