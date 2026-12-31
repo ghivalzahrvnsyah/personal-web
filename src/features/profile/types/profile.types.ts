@@ -22,6 +22,7 @@ export interface TimelineEntry {
   period: string;
   image?: string;
   location?: string;
+  employmentType?: "Full-Time" | "Contract" | "Internship";
   description?: string;
 }
 

@@ -62,6 +62,7 @@ function handleAboutPhotoError(event: Event) {
               :period="entry.period"
               :image="entry.image"
               :location="entry.location"
+              :employment-type="entry.employmentType"
               :description="entry.description"
             />
           </ul>
@@ -83,6 +84,7 @@ function handleAboutPhotoError(event: Event) {
               :period="entry.period"
               :image="entry.image"
               :location="entry.location"
+              :employment-type="entry.employmentType"
               :description="entry.description"
             />
           </ul>

@@ -7,6 +7,7 @@ interface Props {
   period: string;
   image?: string;
   location?: string;
+  employmentType?: "Full-Time" | "Contract" | "Internship";
   description?: string;
 }
 
@@ -58,7 +59,20 @@ const initials = props.organization
           </span>
         </div>
         <p class="font-body text-base font-medium text-secondary-text">{{ organization }}</p>
-        <p v-if="location" class="font-body text-sm text-secondary-text">{{ location }}</p>
+        <div v-if="employmentType || location" class="flex flex-wrap gap-2 pt-1">
+          <span
+            v-if="employmentType"
+            class="rounded-pill border border-space-indigo/25 bg-bone px-3 py-1 font-body text-xs font-medium text-secondary-text"
+          >
+            {{ employmentType }}
+          </span>
+          <span
+            v-if="location"
+            class="rounded-pill border border-space-indigo/25 bg-bone px-3 py-1 font-body text-xs font-medium text-secondary-text"
+          >
+            {{ location }}
+          </span>
+        </div>
         <p v-if="description" class="pt-1 font-body text-sm leading-relaxed text-secondary-text sm:text-base">{{ description }}</p>
       </div>
     </article>
@@ -67,10 +81,6 @@ const initials = props.organization
 
 <style>
 .timeline-logo-surface {
-  background-color: #1e2749;
-}
-
-html[data-theme="retro-midnight"] .timeline-logo-surface {
   background-color: #fff;
 }
 </style>

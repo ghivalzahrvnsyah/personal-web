@@ -4,27 +4,33 @@
       "title": "S1 Informatika",
       "organization": "Telkom University",
       "period": "September 2024 - Agustus 2026",
-      "image": "/images/logo telyu.png"
+      "image": "/images/logo telyu.png",
+      "location": "Bandung, Indonesia"
     },
     {
       "title": "D3 Rekayasa Perangkat Lunak",
       "organization": "Telkom University",
       "period": "September 2021 - Agustus 2024",
-      "image": "/images/logo telyu.png"
+      "image": "/images/logo telyu.png",
+      "location": "Bandung, Indonesia"
     }
   ],
   "experience": [
     {
-      "title": "Mobile Application Developer Internship",
+      "title": "Mobile Application Developer",
       "organization": "PT. Pindad (Persero)",
       "period": "Februari 2024 - Agustus 2024",
-      "image":"/images/logo_pindad.png"
+      "image": "/images/logo_pindad.png",
+      "employmentType": "Internship",
+      "location": "Bandung, Indonesia"
     },
     {
       "title": "System Developer",
       "organization": "PT. Dirgantara Indonesia",
       "period":"Desember 2026 - Sekarang",
-      "image": "/images/logo_ptdi.jpeg"
+      "image": "/images/logo_ptdi.jpeg",
+      "employmentType": "Internship",
+      "location": "Bandung, Indonesia"
     }
   ]
 }
